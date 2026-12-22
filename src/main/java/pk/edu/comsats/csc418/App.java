@@ -50,7 +50,15 @@ public class App {
             send(ex, path, 400, "Error: " + e.getMessage() + "\n");
         }
     }
-
+    private static void score(HttpExchange ex) throws IOException {
+        try {
+            Map<String, String> q = query(ex.getRequestURI().getRawQuery());
+            int x = Integer.parseInt(q.get("x"));
+            send(ex, "/score", 200, CALC.score(x) + "\n");
+        } catch (NumberFormatException e) {
+            send(ex, "/score", 400, "Error: x must be a number\n");
+        }
+    }
     /** Prometheus text format: one counter per endpoint. */
     private static void metrics(HttpExchange ex) throws IOException {
         StringBuilder sb = new StringBuilder();
