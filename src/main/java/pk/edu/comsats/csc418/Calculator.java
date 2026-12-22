@@ -20,7 +20,7 @@ public class Calculator {
         }
         return a / b;
     }
-    private static final int N = 47;
+    private static final int N = 65;
 
     public int score(int x) {
         int k = (N % 9) + 2;
